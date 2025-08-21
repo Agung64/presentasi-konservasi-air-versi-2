@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Interaktif: Strategi Konservasi Air Tanah di Kabupaten Kupang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #007cf0, #00dfd8);
+        }
+        .section-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .section-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+        }
+        .nav-link:hover {
+            color: #00dfd8;
+            border-bottom-color: #00dfd8;
+        }
+        .active-nav {
+            color: #00dfd8;
+            border-bottom-width: 2px;
+            border-bottom-color: #00dfd8;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header dan Navigasi -->
+    <header class="bg-white/80 backdrop-blur-md shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-gray-800">Konservasi Air Kupang</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#latar-belakang" class="nav-link pb-1 border-b-2 border-transparent">Latar Belakang</a>
+                <a href="#inovasi" class="nav-link pb-1 border-b-2 border-transparent">Inovasi</a>
+                <a href="#implementasi" class="nav-link pb-1 border-b-2 border-transparent">Implementasi</a>
+                <a href="#manfaat" class="nav-link pb-1 border-b-2 border-transparent">Manfaat</a>
+                <a href="#keberlanjutan" class="nav-link pb-1 border-b-2 border-transparent">Keberlanjutan</a>
+                <a href="#kontak" class="nav-link pb-1 border-b-2 border-transparent">Kontak</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#latar-belakang" class="block py-2 text-center nav-link">Latar Belakang</a>
+            <a href="#inovasi" class="block py-2 text-center nav-link">Inovasi</a>
+            <a href="#implementasi" class="block py-2 text-center nav-link">Implementasi</a>
+            <a href="#manfaat" class="block py-2 text-center nav-link">Manfaat</a>
+            <a href="#keberlanjutan" class="block py-2 text-center nav-link">Keberlanjutan</a>
+            <a href="#kontak" class="block py-2 text-center nav-link">Kontak</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="gradient-bg text-white text-center py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">Strategi Konservasi Air Tanah</h1>
+                <p class="text-lg md:text-2xl mb-8">di Kawasan Permukiman dan Lahan Kering Kabupaten Kupang</p>
+                <p class="text-md md:text-lg">Oleh: Sarlintje Delintje Lado, S.Pt | Dinas Lingkungan Hidup Kabupaten Kupang</p>
+            </div>
+        </section>
+
+        <!-- Latar Belakang -->
+        <section id="latar-belakang" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12">Latar Belakang Masalah</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="section-card bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-semibold mb-4">Permasalahan Kinerja Strategis</h3>
+                        <p class="text-gray-600 mb-4">Dinas Lingkungan Hidup Kabupaten Kupang menghadapi tantangan dalam mencapai target kinerja strategis, khususnya terkait pengelolaan sumber daya air.</p>
+                        <h3 class="text-2xl font-semibold mb-4">Akar Masalah</h3>
+                        <p class="text-gray-600">Belum optimalnya pengelolaan sumber daya air di kawasan permukiman dan lahan kering menjadi akar permasalahan utama kegagalan pencapaian target Indeks Kualitas Lingkungan Hidup (IKLH).</p>
+                    </div>
+                    <div class="section-card bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-semibold mb-4 text-center">Capaian IKLH Kabupaten Kupang (2022-2024)</h3>
+                        <canvas id="iklhChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inovasi BINTANG -->
+        <section id="inovasi" class="bg-gray-100 py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-4">Inovasi: "BINTANG"</h2>
+                <p class="text-xl text-center text-gray-600 mb-12">Biopori untuk Lingkungan Tangkas Kupang</p>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="section-card bg-white p-8 rounded-xl shadow-lg text-center">
+                        <h3 class="text-xl font-semibold mb-3">Partisipatif</h3>
+                        <p class="text-gray-600">Melibatkan masyarakat sebagai subjek utama dalam setiap tahapan program.</p>
+                    </div>
+                    <div class="section-card bg-white p-8 rounded-xl shadow-lg text-center">
+                        <h3 class="text-xl font-semibold mb-3">Berbiaya Rendah</h3>
+                        <p class="text-gray-600">Menggunakan bahan dan alat yang mudah didapat dan terjangkau oleh masyarakat.</p>
+                    </div>
+                    <div class="section-card bg-white p-8 rounded-xl shadow-lg text-center">
+                        <h3 class="text-xl font-semibold mb-3">Teknologi Tepat Guna</h3>
+                        <p class="text-gray-600">Teknologi lubang resapan biopori yang mudah diterapkan dan dipelihara secara mandiri.</p>
+                    </div>
+                </div>
+                 <div class="mt-12 text-center bg-white p-8 rounded-xl shadow-lg section-card">
+                    <h3 class="text-2xl font-semibold mb-4">Aplikasi Interaktif Biopori BINTANG</h3>
+                    <p class="text-gray-600 max-w-2xl mx-auto mb-6">Sebagai bagian dari inovasi, dikembangkan pula modul interaktif berbasis web untuk edukasi dan monitoring program biopori, memudahkan penyebaran informasi dan pelaporan.</p>
+                    <a href="https://website-modul.vercel.app/" target="_blank" rel="noopener noreferrer" class="gradient-bg text-white font-bold py-3 px-6 rounded-lg hover:opacity-90 transition-opacity">Kunjungi Aplikasi</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Implementasi & Capaian -->
+        <section id="implementasi" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12">Implementasi & Capaian</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                     <div class="section-card bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-semibold mb-4 text-center">Capaian vs Target Program BINTANG</h3>
+                        <canvas id="capaianChart"></canvas>
+                    </div>
+                    <div class="section-card bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-semibold mb-4">Capaian Utama</h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600">
+                            <li>Program dilaksanakan dalam <strong>60 hari</strong> di dua desa percontohan.</li>
+                            <li>Menerapkan <strong>kepemimpinan transformasional</strong> yang kolaboratif.</li>
+                            <li>Seluruh milestone berhasil dicapai <strong>melampaui target</strong> yang ditetapkan.</li>
+                            <li>Terbentuknya tim kerja yang solid dan terlatih.</li>
+                            <li>Tersusunnya modul edukasi yang aplikatif dan mudah dipahami.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manfaat -->
+        <section id="manfaat" class="bg-gray-100 py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12">Manfaat Multi-dimensi</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="section-card bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold mb-3">Bagi Organisasi</h3>
+                        <p class="text-gray-600">Model program teruji, peningkatan kapasitas ASN, dan transformasi kinerja menjadi proaktif-implementatif.</p>
+                    </div>
+                    <div class="section-card bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold mb-3">Bagi Masyarakat</h3>
+                        <p class="text-gray-600">Peningkatan kesadaran lingkungan, rasa kepemilikan program, dan pemberdayaan sebagai subjek pelestarian.</p>
+                    </div>
+                    <div class="section-card bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold mb-3">Bagi Lingkungan</h3>
+                        <p class="text-gray-600">Peningkatan cadangan air tanah, pengelolaan sampah organik menjadi kompos, dan kontribusi pada IKLH.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategi Keberlanjutan -->
+        <section id="keberlanjutan" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12">Strategi Keberlanjutan</h2>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="section-card bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-semibold mb-4">Jangka Pendek</h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600">
+                            <li><strong>Pembentukan Kader Konservasi Lokal:</strong> Melatih masyarakat untuk edukasi, monitoring, dan pemeliharaan.</li>
+                            <li><strong>Sistem Perawatan Berbasis Komunitas:</strong> Melibatkan komunitas dalam pengisian sampah organik dan pemanenan kompos.</li>
+                        </ul>
+                    </div>
+                    <div class="section-card bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-semibold mb-4">Jangka Menengah & Panjang</h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600">
+                            <li><strong>Internalisasi Program:</strong> Integrasi ke dalam Rencana Kerja (Renja) dan Anggaran (RKA) Dinas Lingkungan Hidup.</li>
+                            <li><strong>Penguatan Regulasi:</strong> Mendorong penerbitan Surat Edaran hingga Peraturan Bupati tentang konservasi air tanah.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Kontak -->
+        <section id="kontak" class="gradient-bg text-white py-20">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-4">Tanya Jawab & Kontak</h2>
+                <p class="mb-8">Jika ada pertanyaan atau ingin mengetahui lebih lanjut tentang program BINTANG, silakan hubungi kami.</p>
+                <div class="max-w-md mx-auto bg-white/20 p-8 rounded-xl">
+                    <p class="text-xl font-bold">Sarlintje Delintje Lado, S.Pt</p>
+                    <p class="mb-4">Kabid - Dinas Lingkungan Hidup Kabupaten Kupang</p>
+                    <p><strong>Email:</strong> sarlintje.lado@kupangkab.go.id</p>
+                    <p><strong>Telepon:</strong> +62 812 3456 7890</p>
+                    <p class="mt-4"><strong>Website:</strong> www.dlh.kupangkab.go.id</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center py-6">
+        <div class="container mx-auto px-6">
+            <p>&copy; 2025 Aksi Perubahan PKA XVII - Program BINTANG. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Skrip untuk Chart.js dan Navigasi
+        document.addEventListener('DOMContentLoaded', function () {
+            // Data untuk chart IKLH
+            const iklhData = {
+                labels: ['2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Target IKLH',
+                    data: [65, 67, 69],
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }, {
+                    label: 'Realisasi IKLH',
+                    data: [60, 62, 63],
+                    backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            };
+
+            // Konfigurasi chart IKLH
+            const iklhConfig = {
+                type: 'bar',
+                data: iklhData,
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Nilai IKLH'
+                            }
+                        }
+                    },
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    }
+                }
+            };
+
+            // Render chart IKLH
+            const iklhChartCtx = document.getElementById('iklhChart').getContext('2d');
+            new Chart(iklhChartCtx, iklhConfig);
+
+            // Data untuk chart Capaian
+            const capaianData = {
+                labels: ['Lubang Resapan Biopori', 'Partisipan Aktif'],
+                datasets: [{
+                    label: 'Target',
+                    data: [50, 50],
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }, {
+                    label: 'Realisasi',
+                    data: [55, 62],
+                    backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            };
+
+            // Konfigurasi chart Capaian
+            const capaianConfig = {
+                type: 'bar',
+                data: capaianData,
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                             title: {
+                                display: true,
+                                text: 'Jumlah'
+                            }
+                        }
+                    },
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    }
+                }
+            };
+
+            // Render chart Capaian
+            const capaianChartCtx = document.getElementById('capaianChart').getContext('2d');
+            new Chart(capaianChartCtx, capaianConfig);
+
+            // Navigasi Mobile
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Active Nav Link on Scroll
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active-nav');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active-nav');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
